@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>fLARIEL — Exfoliating Face Scrub 100 ml | Interactive 3D Preview</title>
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Arial, sans-serif;
+      background: #ffffff; color: #0f172a;
+      transition: background 0.25s ease;
+    }
+    body.soft-bg { background: #eef2f6; }
+    model-viewer {
+      width: 100vw; height: 100vh;
+      --poster-color: transparent;
+      outline: none;
+    }
+    .topbar {
+      position: fixed; top: 18px; left: 22px; right: 22px;
+      display: flex; justify-content: space-between; align-items: center;
+      pointer-events: none; z-index: 10;
+    }
+    .badge {
+      pointer-events: auto;
+      background: rgba(255,255,255,0.92); backdrop-filter: blur(10px);
+      border: 1px solid #e2e8f0; border-radius: 12px;
+      padding: 10px 16px; box-shadow: 0 4px 16px rgba(15,23,42,0.06);
+    }
+    .badge h1 { font-size: 14px; font-weight: 700; letter-spacing: 0.2px; color: #0f172a; }
+    .badge p { font-size: 12px; color: #475569; margin-top: 2px; }
+    .controls {
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+      background: rgba(255,255,255,0.94); backdrop-filter: blur(12px);
+      border: 1px solid #e2e8f0; border-radius: 999px;
+      padding: 8px 12px; box-shadow: 0 8px 28px rgba(15,23,42,0.10);
+      z-index: 10; max-width: 94vw;
+    }
+    button {
+      border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a;
+      font-size: 12.5px; font-weight: 600; padding: 7px 14px;
+      border-radius: 999px; cursor: pointer; transition: all 0.15s ease;
+    }
+    button:hover { background: #f1f5f9; border-color: #94a3b8; }
+    button.active { background: #008cd2; color: #ffffff; border-color: #008cd2; }
+    .hint {
+      position: fixed; bottom: 76px; left: 50%; transform: translateX(-50%);
+      font-size: 12px; color: #64748b; pointer-events: none;
+      background: rgba(255,255,255,0.8); padding: 4px 12px; border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="badge">
+      <h1>fLARIEL &middot; Exfoliating Face Scrub (100 ml)</h1>
+      <p>Interactive PBR 3D Preview &middot; Original Maya Geometry &amp; map1 UVs (54.9 &times; 35.0 &times; 170.8 mm)</p>
+    </div>
+    <div class="badge" style="font-size:12px; font-weight:600; color:#334155;">
+      Drag to Rotate &middot; Scroll to Zoom &middot; Right-Click to Pan
+    </div>
+  </div>
+
+  <model-viewer
+    id="viewer"
+    src="fLARIEL_Exfoliating_Face_Scrub_100ml.glb"
+    alt="fLARIEL Exfoliating Face Scrub 100 ml 3D model"
+    camera-controls
+    touch-action="pan-y"
+    shadow-intensity="0.65"
+    shadow-softness="0.85"
+    exposure="0.92"
+    tone-mapping="neutral"
+    environment-image="neutral"
+    camera-orbit="0deg 89deg 0.42m"
+    camera-target="0m 0.085m 0m"
+    min-camera-orbit="auto auto 0.14m"
+    max-camera-orbit="auto auto 0.95m"
+    field-of-view="26deg"
+    interpolation-decay="120"
+  ></model-viewer>
+
+  <div class="controls">
+    <button class="active" onclick="setView(this, '0deg 89deg 0.42m', '0m 0.085m 0m')">Front</button>
+    <button onclick="setView(this, '180deg 89deg 0.42m', '0m 0.085m 0m')">Back</button>
+    <button onclick="setView(this, '34deg 80deg 0.40m', '0m 0.085m 0m')">3/4 Studio</button>
+    <button onclick="setView(this, '-14deg 86deg 0.21m', '0m 0.118m 0m')">Raised Print Detail</button>
+    <button onclick="setView(this, '28deg 102deg 0.19m', '0m 0.018m 0m')">Faceted Cap</button>
+    <button id="rotBtn" onclick="toggleRotate(this)">Auto-Rotate</button>
+    <button id="bgBtn" onclick="toggleBg(this)">Soft Studio BG</button>
+  </div>
+
+  <script>
+    const mv = document.getElementById('viewer');
+    function setView(btn, orbit, target) {
+      document.querySelectorAll('.controls button').forEach(b => {
+        if (b.id !== 'rotBtn' && b.id !== 'bgBtn') b.classList.remove('active');
+      });
+      btn.classList.add('active');
+      mv.cameraOrbit = orbit;
+      mv.cameraTarget = target;
+    }
+    function toggleRotate(btn) {
+      if (mv.hasAttribute('auto-rotate')) {
+        mv.removeAttribute('auto-rotate');
+        btn.classList.remove('active');
+      } else {
+        mv.setAttribute('auto-rotate', '');
+        mv.setAttribute('rotation-per-second', '22deg');
+        btn.classList.add('active');
+      }
+    }
+    function toggleBg(btn) {
+      document.body.classList.toggle('soft-bg');
+      btn.classList.toggle('active');
+      btn.textContent = document.body.classList.contains('soft-bg') ? 'Pure White BG' : 'Soft Studio BG';
+    }
+  </script>
+</body>
+</html>
